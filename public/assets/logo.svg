@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 140 140" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="140" height="140" rx="4" fill="#F7DF1E"/>
+<path d="M62 30V88Q62 108 42 108Q28 108 24 96" fill="none" stroke="#111" stroke-width="12" stroke-linejoin="miter"/>
+<path d="M84 108V32L118 108V32" fill="none" stroke="#111" stroke-width="12" stroke-linejoin="miter"/>
+</svg>
