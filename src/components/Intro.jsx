@@ -6,9 +6,9 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3)
 const lerp = (a, b, t) => a + (b - a) * t
 
 const CARDS = [
-  { label: '[Ekran 1]', bg: 'var(--y)', x: 0, y: 0.04, r: -8 },
-  { label: '[Ekran 2]', bg: 'var(--o)', x: 0.1, y: 0, r: 0 },
-  { label: '[Ekran 3]', bg: 'var(--c)', x: 0.2, y: 0.06, r: 8 },
+  { label: 'E-commerce Product Page', img: '/assets/screen-ecommerce.png', bg: 'var(--y)', x: 0, y: 0.04, r: -8 },
+  { label: 'Age Calculator App', img: '/assets/screen-age-calculator.png', bg: 'var(--o)', x: 0.1, y: 0, r: 0 },
+  { label: 'Newsletter Sign-up Form', img: '/assets/screen-newsletter.png', bg: 'var(--c)', x: 0.2, y: 0.06, r: 8 },
 ]
 
 export default function Intro() {
@@ -76,7 +76,7 @@ export default function Intro() {
                   cardRefs.current[i] = el
                 }}
               >
-                {card.label}
+                <img src={card.img} alt={card.label} loading="lazy" />
               </div>
             ))}
           </div>
