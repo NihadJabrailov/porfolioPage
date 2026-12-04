@@ -7,24 +7,21 @@ export default function Header() {
   return (
     <>
       <header>
-        <a href="#hero" className="logo" aria-label="Nihad Cəbrayılov">
-          <img src="/assets/logo.svg" alt="" />
-        </a>
+        <button
+          type="button"
+          className="logo"
+          aria-label={open ? 'Menyunu bağla' : 'Menyunu aç'}
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
+        >
+          <img src="/assets/logo.svg" alt="Nihad Cəbrayılov" />
+        </button>
         <nav>
           <a href="#works">İşlər</a>
           <a href="#about">Haqqımda</a>
           <a href="#certs">Sertifikatlar</a>
           <a href="#contact">Əlaqə</a>
         </nav>
-        <button
-          type="button"
-          className="burger"
-          aria-label={open ? 'Menyunu bağla' : 'Menyunu aç'}
-          aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          {open ? '×' : '☰'}
-        </button>
       </header>
       <div className={`menu${open ? ' open' : ''}`}>
         <a href="#works" onClick={close}>İşlər</a>
