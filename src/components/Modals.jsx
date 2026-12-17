@@ -12,6 +12,7 @@ export default function Modals({
   contactOpen,
   onCloseContact,
   certIndex,
+  onSelectCert,
   onCloseCert,
 }) {
   const [email, setEmail] = useState('')
@@ -35,16 +36,28 @@ export default function Modals({
   useEffect(() => {
     if (!contactOpen && certIndex === null) return
 
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (contactOpen) handleCloseContact()
         if (certIndex !== null) onCloseCert()
+      } else if (certIndex !== null && onSelectCert) {
+        if (e.key === 'ArrowRight') {
+          onSelectCert((certIndex + 1) % CERT_IMAGES.length)
+        } else if (e.key === 'ArrowLeft') {
+          onSelectCert((certIndex - 1 + CERT_IMAGES.length) % CERT_IMAGES.length)
+        }
       }
     }
 
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [contactOpen, certIndex, handleCloseContact, onCloseCert])
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [contactOpen, certIndex, handleCloseContact, onSelectCert, onCloseCert])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -161,6 +174,28 @@ export default function Modals({
         >
           ×
         </button>
+        {certSrc && onSelectCert && (
+          <>
+            <button
+              type="button"
+              className="lb-nav lb-prev"
+              aria-label="Əvvəlki sertifikat"
+              onClick={() =>
+                onSelectCert((certIndex - 1 + CERT_IMAGES.length) % CERT_IMAGES.length)
+              }
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="lb-nav lb-next"
+              aria-label="Növbəti sertifikat"
+              onClick={() => onSelectCert((certIndex + 1) % CERT_IMAGES.length)}
+            >
+              ›
+            </button>
+          </>
+        )}
         {certSrc && (
           <img
             id="li"

@@ -42,6 +42,8 @@ export default function Works() {
   const trackRef = useRef(null)
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const tick = () => {
       const el = sectionRef.current
       const track = trackRef.current
@@ -49,6 +51,12 @@ export default function Works() {
 
       const W = window.innerWidth
       const H = window.innerHeight
+
+      if (reduced || W <= 760) {
+        track.style.transform = ''
+        return
+      }
+
       const rect = el.getBoundingClientRect()
       const p = clamp(-rect.top / Math.max(1, rect.height - H))
       const maxScroll = Math.max(0, track.scrollWidth - W)
@@ -93,7 +101,7 @@ export default function Works() {
                     className="lv"
                     href={project.live}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                   >
                     Canlı sayt ↗
                   </a>
@@ -104,7 +112,7 @@ export default function Works() {
                 <a
                   href={project.github}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   aria-label={`${project.title} — GitHub`}
                 >
                   ↗
