@@ -11,9 +11,24 @@ export default function Hero() {
   const tagsRef = useRef([])
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const tick = () => {
       const hero = heroRef.current
       if (!hero) return
+
+      if (reduced || window.innerWidth <= 760) {
+        if (h1Ref.current) {
+          h1Ref.current.style.transform = ''
+          h1Ref.current.style.opacity = '1'
+        }
+        if (helloRef.current) helloRef.current.style.opacity = '1'
+        tagsRef.current.forEach((tag) => {
+          if (tag) tag.style.opacity = '1'
+        })
+        if (portraitRef.current) portraitRef.current.style.opacity = '0.75'
+        return
+      }
 
       const r = hero.getBoundingClientRect()
       const p = clamp(-r.top / Math.max(1, r.height - window.innerHeight))

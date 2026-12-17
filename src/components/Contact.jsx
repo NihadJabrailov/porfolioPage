@@ -26,6 +26,17 @@ const SOCIALS = [
 export default function Contact({ onOpenContact }) {
   const bigRef = useRef(null)
   const [visible, setVisible] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('cabrailofnihad@gmail.com')
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard API əlçatan olmadıqda səssiz keç
+    }
+  }
 
   useEffect(() => {
     const el = bigRef.current
@@ -69,6 +80,13 @@ export default function Contact({ onOpenContact }) {
       </div>
       <div className="info">
         <a href="mailto:cabrailofnihad@gmail.com">cabrailofnihad@gmail.com</a>
+        <button
+          type="button"
+          className={`copy-btn${copied ? ' on' : ''}`}
+          onClick={handleCopyEmail}
+        >
+          {copied ? 'Kopyalandı ✓' : 'Kopyala'}
+        </button>
       </div>
       <div className="socs">
         {SOCIALS.map((soc) => (

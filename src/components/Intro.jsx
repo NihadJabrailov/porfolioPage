@@ -18,12 +18,29 @@ export default function Intro() {
   const cardRefs = useRef([])
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const tick = () => {
       const el = sectionRef.current
       if (!el) return
 
       const W = window.innerWidth
       const H = window.innerHeight
+
+      if (reduced || W <= 760) {
+        if (leadRef.current) {
+          leadRef.current.style.opacity = '1'
+          leadRef.current.style.transform = ''
+        }
+        cardRefs.current.forEach((cardEl) => {
+          if (cardEl) cardEl.style.transform = ''
+        })
+        if (svcRef.current) {
+          svcRef.current.style.opacity = '1'
+        }
+        return
+      }
+
       const rect = el.getBoundingClientRect()
       const p = clamp(-rect.top / Math.max(1, rect.height - H))
 

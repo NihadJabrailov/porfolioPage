@@ -32,6 +32,7 @@ function App() {
         contactOpen={contactOpen}
         onCloseContact={closeContact}
         certIndex={certIndex}
+        onSelectCert={openCert}
         onCloseCert={closeCert}
       />
     </>

@@ -1,8 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+
+  useEffect(() => {
+    if (!open) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  const handleLogoClick = () => {
+    if (window.innerWidth <= 760) {
+      setOpen((prev) => !prev)
+    } else {
+      setOpen(false)
+      document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <>
@@ -12,7 +37,7 @@ export default function Header() {
           className="logo"
           aria-label={open ? 'Menyunu bağla' : 'Menyunu aç'}
           aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={handleLogoClick}
         >
           <img src="/assets/logo.svg" alt="Nihad Cəbrayılov" />
         </button>
