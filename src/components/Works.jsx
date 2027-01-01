@@ -6,9 +6,9 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3)
 
 const PROJECTS = [
   {
+    key: 'ecommerce',
     title: 'E-commerce Product Page',
     tech: 'HTML · CSS · JavaScript',
-    desc: 'Məhsul səhifəsi: şəkil qalereyası, miqdar seçimi və səbət.',
     img: '/assets/work-ecommerce.png',
     bg: 'var(--y)',
     fg: 'var(--accent-tx)',
@@ -16,9 +16,9 @@ const PROJECTS = [
     live: null,
   },
   {
+    key: 'ageCalc',
     title: 'Age Calculator App',
     tech: 'HTML5 · CSS Grid · JavaScript ES6',
-    desc: 'Doğum tarixindən yaşı il, ay və gün ilə hesablayır, formada yoxlama xətaları göstərir.',
     img: '/assets/work-age-calculator.png',
     bg: 'var(--sf)',
     fg: 'var(--tx)',
@@ -26,9 +26,9 @@ const PROJECTS = [
     live: 'https://age-calculator-app-sigma-seven.vercel.app',
   },
   {
+    key: 'newsletter',
     title: 'Newsletter Sign-up Form',
     tech: 'HTML · CSS · JavaScript',
-    desc: 'E-poçt ilə abunə formu: regex yoxlaması və uğur mesajı.',
     img: '/assets/work-newsletter.png',
     bg: 'var(--o)',
     fg: 'var(--accent-tx)',
@@ -37,7 +37,7 @@ const PROJECTS = [
   },
 ]
 
-export default function Works() {
+export default function Works({ t }) {
   const sectionRef = useRef(null)
   const trackRef = useRef(null)
 
@@ -69,9 +69,9 @@ export default function Works() {
   return (
     <section id="works" ref={sectionRef}>
       <div className="st">
-        <div className="sm wl">Seçilmiş işlər (03)</div>
+        <div className="sm wl">{t.label}</div>
         <div className="wh">
-          İşlər<i aria-hidden="true">İşlər</i>
+          {t.heading}<i aria-hidden="true">{t.heading}</i>
         </div>
         <div className="track" ref={trackRef}>
           {PROJECTS.map((project) => (
@@ -87,7 +87,7 @@ export default function Works() {
                 <img src={project.img} alt={project.title} loading="lazy" />
               </div>
               <div className="ds">
-                {project.desc}
+                {t.descriptions[project.key]}
                 {project.live && (
                   <a
                     className="lv"
@@ -95,7 +95,7 @@ export default function Works() {
                     target="_blank"
                     rel="noopener"
                   >
-                    Canlı sayt ↗
+                    {t.liveSite}
                   </a>
                 )}
               </div>

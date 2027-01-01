@@ -13,6 +13,7 @@ export default function Modals({
   onCloseContact,
   certIndex,
   onCloseCert,
+  t,
 }) {
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -50,8 +51,8 @@ export default function Modals({
     e.preventDefault()
     const em = email.trim()
     const ms = message.trim()
-    const subject = encodeURIComponent('Portfolio saytından mesaj')
-    const body = encodeURIComponent(`Göndərən: ${em}\n\n${ms}`)
+    const subject = encodeURIComponent(t.mailSubject)
+    const body = encodeURIComponent(`${t.mailSender}: ${em}\n\n${ms}`)
 
     const a = document.createElement('a')
     a.href = `mailto:${TO_EMAIL}?subject=${subject}&body=${body}`
@@ -85,7 +86,7 @@ export default function Modals({
             type="button"
             className="x"
             id="mx"
-            aria-label="Bağla"
+            aria-label={t.close}
             onClick={handleCloseContact}
           >
             ×
@@ -93,42 +94,41 @@ export default function Modals({
           {!sent ? (
             <form id="mf" onSubmit={handleSubmit}>
               <h3 id="mt" className="d">
-                Mesaj yaz
+                {t.heading}
               </h3>
               <label className="sm" htmlFor="me">
-                E-poçt ünvanın
+                {t.emailLabel}
               </label>
               <input
                 ref={emailRef}
                 id="me"
                 type="email"
                 required
-                placeholder="ad@mail.com"
+                placeholder={t.emailPlaceholder}
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
               <label className="sm" htmlFor="mm">
-                Mesajın
+                {t.messageLabel}
               </label>
               <textarea
                 id="mm"
                 rows={5}
                 required
-                placeholder="Mesajını bura yaz..."
+                placeholder={t.messagePlaceholder}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
               <button className="pill on" type="submit">
-                Göndər →
+                {t.submit}
               </button>
             </form>
           ) : (
             <div id="ok">
-              <h3 className="d">Təşəkkürlər!</h3>
+              <h3 className="d">{t.thankYouTitle}</h3>
               <p>
-                Mesajın poçt proqramında hazırdır. Orada “Göndər” düyməsinə
-                bas.
+                {t.thankYouBody}
               </p>
               <button
                 className="pill"
@@ -136,7 +136,7 @@ export default function Modals({
                 type="button"
                 onClick={handleCloseContact}
               >
-                Bağla
+                {t.close}
               </button>
             </div>
           )}
@@ -156,7 +156,7 @@ export default function Modals({
           type="button"
           className="x"
           id="lx"
-          aria-label="Bağla"
+          aria-label={t.close}
           onClick={onCloseCert}
         >
           ×
@@ -165,7 +165,7 @@ export default function Modals({
           <img
             id="li"
             src={certSrc}
-            alt="Sertifikat"
+            alt={t.certAlt}
             style={{
               maxWidth: '92vw',
               maxHeight: '88vh',

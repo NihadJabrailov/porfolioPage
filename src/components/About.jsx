@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default function About() {
+export default function About({ t }) {
   const sectionRef = useRef(null)
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export default function About() {
       <div className="ab">
         <div></div>
         <p className="rv">
-          Bakı Mühəndislik Universitetində <em>Mexatronika və Robototexnika</em> mühəndisliyi üzrə oxuyuram. HTML, CSS, JavaScript və React ilə <em>sadə, sürətli və başa düşülən</em> veb səhifələr yaradıram.
+          {t.p1Before}<em>{t.p1Em1}</em>{t.p1Middle}<em>{t.p1Em2}</em>{t.p1After}
         </p>
       </div>
       <div className="ab" style={{ marginTop: '12vh' }}>
@@ -42,11 +42,11 @@ export default function About() {
             className="pill"
             id="cv"
           >
-            CV yüklə ↓
+            {t.cv}
           </a>
         </div>
         <p className="rv">
-          Aliyevspace Academy-də <em>Frontend Development</em> kursunu keçmişəm, UX/UI üçün Figma ilə işləyirəm. Bacarıqlarım: HTML, CSS, JavaScript, React, Bootstrap, Tailwind CSS və Git.
+          {t.p2Before}<em>{t.p2Em}</em>{t.p2After}
         </p>
       </div>
     </section>

@@ -1,25 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const PROCESS_STEPS = [
-  {
-    title: 'Araşdırma',
-    lines: ['Tələblər /', 'Məqsəd və istifadəçi'],
-  },
-  {
-    title: 'Planlama',
-    lines: ['Struktur /', 'Komponentlər'],
-  },
-  {
-    title: 'Kodlama',
-    lines: ['React / Tailwind /', 'Təmiz kod'],
-  },
-  {
-    title: 'Təhvil',
-    lines: ['Test /', 'Optimallaşdırma'],
-  },
-]
-
-export default function Process() {
+export default function Process({ t }) {
   const [activeIndex, setActiveIndex] = useState(null)
   const listRef = useRef(null)
 
@@ -47,11 +28,11 @@ export default function Process() {
   return (
     <section className="p" id="process" style={{ paddingTop: 0 }}>
       <div className="two">
-        <div className="sm">İş prosesim</div>
+        <div className="sm">{t.label}</div>
         <div id="pl" ref={listRef}>
-          {PROCESS_STEPS.map((step, index) => (
+          {t.steps.map((step, index) => (
             <div
-              key={step.title}
+              key={index}
               className={`pr${activeIndex === index ? ' on' : ''}`}
               onMouseEnter={() => setActiveIndex(index)}
             >

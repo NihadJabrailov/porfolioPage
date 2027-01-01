@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const range = (p, a, b) => clamp((p - a) / (b - a))
 
-export default function Hero() {
+export default function Hero({ t }) {
   const heroRef = useRef(null)
   const h1Ref = useRef(null)
   const helloRef = useRef(null)
@@ -44,7 +44,7 @@ export default function Hero() {
       <div className="st">
         <div className="hin">
           <div ref={helloRef} className="hello">
-            Salam, mən <b>Nihad Cəbrayılov</b>
+            {t.greeting} <b>Nihad Cəbrayılov</b>
           </div>
           <h1 ref={h1Ref}>
             <span className="w" style={{ animationDelay: '.2s' }}>Frontend</span>
