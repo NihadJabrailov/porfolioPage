@@ -49,7 +49,7 @@ export default function Contact({ onOpenContact }) {
 
   return (
     <section id="contact">
-      <div className="sm" style={{ color: 'var(--y)' }}>
+      <div className="sm" style={{ color: 'var(--y-tx)' }}>
         Layihəniz var?
       </div>
       <h2 ref={bigRef} className={`big${visible ? ' in' : ''}`} id="bg2">

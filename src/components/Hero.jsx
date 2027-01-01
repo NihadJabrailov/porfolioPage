@@ -7,7 +7,6 @@ export default function Hero() {
   const heroRef = useRef(null)
   const h1Ref = useRef(null)
   const helloRef = useRef(null)
-  const portraitRef = useRef(null)
   const tagsRef = useRef([])
 
   useEffect(() => {
@@ -29,9 +28,6 @@ export default function Hero() {
       tagsRef.current.forEach((tag) => {
         if (tag) tag.style.opacity = f
       })
-      if (portraitRef.current) {
-        portraitRef.current.style.opacity = 0.55 + 0.45 * range(p, 0.3, 0.65)
-      }
     }
 
     tick()
@@ -47,12 +43,6 @@ export default function Hero() {
     <section id="hero" ref={heroRef}>
       <div className="st">
         <div className="hin">
-          <img
-            ref={portraitRef}
-            className="portrait"
-            src="/assets/portrait.png"
-            alt="Nihad Cəbrayılov"
-          />
           <div ref={helloRef} className="hello">
             Salam, mən <b>Nihad Cəbrayılov</b>
           </div>
@@ -68,7 +58,7 @@ export default function Hero() {
           >
             React developer
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-              <path d="M1 1l9 5-4 1.5L4.5 12z" fill="#F7DF1E" />
+              <path d="M1 1l9 5-4 1.5L4.5 12z" fill="var(--y)" />
             </svg>
           </div>
           <div
@@ -78,7 +68,7 @@ export default function Hero() {
           >
             HTML / CSS / JS
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-              <path d="M1 1l9 5-4 1.5L4.5 12z" fill="#FF8A1F" />
+              <path d="M1 1l9 5-4 1.5L4.5 12z" fill="var(--o)" />
             </svg>
           </div>
           <div
@@ -88,7 +78,7 @@ export default function Hero() {
           >
             UX / UI
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-              <path d="M1 1l9 5-4 1.5L4.5 12z" fill="#FFF1B8" />
+              <path d="M1 1l9 5-4 1.5L4.5 12z" fill="var(--c)" />
             </svg>
           </div>
         </div>
