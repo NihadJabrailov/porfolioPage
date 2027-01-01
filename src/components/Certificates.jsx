@@ -1,30 +1,12 @@
 import { useEffect, useRef } from 'react'
 
-const CERTIFICATES = [
-  {
-    src: '/assets/cert-boostcamp-frontend.jpg',
-    alt: 'Frontend sertifikatı',
-    title: 'Frontend',
-    subtitle: 'BoostCamp 9.0 · BEU ICT Lab · fərqlənmə',
-    delay: '0.0s',
-  },
-  {
-    src: '/assets/cert-boostcamp-uxui.jpg',
-    alt: 'UX/UI Design sertifikatı',
-    title: 'UX/UI Design',
-    subtitle: 'BoostCamp 9.0 · BEU ICT Lab · fərqlənmə',
-    delay: '0.1s',
-  },
-  {
-    src: '/assets/cert-hackerrank-css-basic.jpg',
-    alt: 'CSS (Basic) sertifikatı',
-    title: 'CSS (Basic)',
-    subtitle: 'HackerRank',
-    delay: '0.2s',
-  },
+const CERT_ASSETS = [
+  { src: '/assets/cert-boostcamp-frontend.jpg', delay: '0.0s' },
+  { src: '/assets/cert-boostcamp-uxui.jpg', delay: '0.1s' },
+  { src: '/assets/cert-hackerrank-css-basic.jpg', delay: '0.2s' },
 ]
 
-export default function Certificates({ onOpenCert }) {
+export default function Certificates({ onOpenCert, t }) {
   const sectionRef = useRef(null)
 
   useEffect(() => {
@@ -50,24 +32,27 @@ export default function Certificates({ onOpenCert }) {
 
   return (
     <section className="p" id="certs" style={{ paddingTop: 0 }} ref={sectionRef}>
-      <div className="sm">Sertifikatlar</div>
+      <div className="sm">{t.label}</div>
       <div className="certs">
-        {CERTIFICATES.map((cert, index) => (
-          <button
-            key={cert.src}
-            type="button"
-            className="cert rv"
-            style={{ '--d': cert.delay }}
-            data-i={index}
-            onClick={() => onOpenCert?.(index)}
-          >
-            <img src={cert.src} alt={cert.alt} />
-            <div>
-              <h3>{cert.title}</h3>
-              <div className="sm">{cert.subtitle}</div>
-            </div>
-          </button>
-        ))}
+        {CERT_ASSETS.map((asset, index) => {
+          const cert = t.items[index]
+          return (
+            <button
+              key={asset.src}
+              type="button"
+              className="cert rv"
+              style={{ '--d': asset.delay }}
+              data-i={index}
+              onClick={() => onOpenCert?.(index)}
+            >
+              <img src={asset.src} alt={cert.alt} />
+              <div>
+                <h3>{cert.title}</h3>
+                <div className="sm">{cert.subtitle}</div>
+              </div>
+            </button>
+          )
+        })}
       </div>
     </section>
   )

@@ -11,7 +11,7 @@ const CARDS = [
   { label: 'Newsletter Sign-up Form', img: '/assets/screen-newsletter.png', bg: 'var(--c)', x: 0.2, y: 0.06, r: 8 },
 ]
 
-export default function Intro() {
+export default function Intro({ t }) {
   const sectionRef = useRef(null)
   const leadRef = useRef(null)
   const svcRef = useRef(null)
@@ -64,7 +64,7 @@ export default function Intro() {
       <div className="st">
         <div className="g2">
           <p className="lead" ref={leadRef}>
-            Mobil və veb üçün <em>sadə</em>, funksional və vizual cəhətdən cəlb edici interfeyslər yaradıram.
+            {t.leadBefore}<em>{t.leadEm}</em>{t.leadAfter}
           </p>
           <div className="fan">
             {CARDS.map((card, i) => (
@@ -81,9 +81,9 @@ export default function Intro() {
             ))}
           </div>
           <div className="svc" ref={svcRef}>
-            <div>Sizə kömək edə bilərəm:</div>
-            <div>Veb &amp; mobil / Frontend inkişaf /</div>
-            <div>UI icrası / Responsiv dizayn</div>
+            <div>{t.servicesTitle}</div>
+            <div>{t.servicesLine1}</div>
+            <div>{t.servicesLine2}</div>
           </div>
         </div>
       </div>

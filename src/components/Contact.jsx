@@ -23,7 +23,7 @@ const SOCIALS = [
   },
 ]
 
-export default function Contact({ onOpenContact }) {
+export default function Contact({ onOpenContact, t }) {
   const bigRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
@@ -50,12 +50,12 @@ export default function Contact({ onOpenContact }) {
   return (
     <section id="contact">
       <div className="sm" style={{ color: 'var(--y-tx)' }}>
-        Layihəniz var?
+        {t.eyebrow}
       </div>
       <h2 ref={bigRef} className={`big${visible ? ' in' : ''}`} id="bg2">
-        <span>Gəlin</span>{' '}
-        <span style={{ transitionDelay: '.15s' }}>birlikdə</span>{' '}
-        <span style={{ transitionDelay: '.3s' }}>işləyək.</span>
+        <span>{t.headline[0]}</span>{' '}
+        <span style={{ transitionDelay: '.15s' }}>{t.headline[1]}</span>{' '}
+        <span style={{ transitionDelay: '.3s' }}>{t.headline[2]}</span>
       </h2>
       <div className="btns">
         <button
@@ -64,7 +64,7 @@ export default function Contact({ onOpenContact }) {
           id="mw"
           onClick={onOpenContact}
         >
-          Mesaj yaz
+          {t.button}
         </button>
       </div>
       <div className="info">
@@ -92,7 +92,7 @@ export default function Contact({ onOpenContact }) {
         </div>
         <div className="sm">© 2026 Nihad Cəbrayılov</div>
         <a href="#hero" className="sm" style={{ color: 'var(--tx)' }}>
-          Yuxarı ↑
+          {t.top}
         </a>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { TRANSLATIONS } from './i18n'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Intro from './components/Intro'
@@ -17,10 +18,21 @@ function getInitialTheme() {
   }
 }
 
+function getInitialLang() {
+  try {
+    return localStorage.getItem('lang') === 'en' ? 'en' : 'az'
+  } catch {
+    return 'az'
+  }
+}
+
 function App() {
   const [theme, setTheme] = useState(getInitialTheme)
+  const [lang, setLang] = useState(getInitialLang)
   const [contactOpen, setContactOpen] = useState(false)
   const [certIndex, setCertIndex] = useState(null)
+
+  const t = TRANSLATIONS[lang]
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -31,6 +43,16 @@ function App() {
     }
   }, [theme])
 
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = t.pageTitle
+    try {
+      localStorage.setItem('lang', lang)
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+  }, [lang, t.pageTitle])
+
   const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
   const openContact = () => setContactOpen(true)
   const closeContact = () => setContactOpen(false)
@@ -39,19 +61,26 @@ function App() {
 
   return (
     <>
-      <Header theme={theme} onToggleTheme={toggleTheme} />
-      <Hero />
-      <Intro />
-      <Works />
-      <About onOpenContact={openContact} />
-      <Process />
-      <Certificates onOpenCert={openCert} />
-      <Contact onOpenContact={openContact} />
+      <Header
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        lang={lang}
+        onChangeLang={setLang}
+        t={t.header}
+      />
+      <Hero t={t.hero} />
+      <Intro t={t.intro} />
+      <Works t={t.works} />
+      <About onOpenContact={openContact} t={t.about} />
+      <Process t={t.process} />
+      <Certificates onOpenCert={openCert} t={t.certs} />
+      <Contact onOpenContact={openContact} t={t.contact} />
       <Modals
         contactOpen={contactOpen}
         onCloseContact={closeContact}
         certIndex={certIndex}
         onCloseCert={closeCert}
+        t={t.modals}
       />
     </>
   )
